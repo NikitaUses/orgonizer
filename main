@@ -1,0 +1,68 @@
+#!/bin/bash
+cd
+mkdir -p deb_install
+cd ~/Pictures
+mkdir -p downloaded
+cd ~/Documents
+mkdir -p downloaded
+cd ~/Music
+mkdir -p downloaded
+cd ~/Videos
+mkdir -p downloaded
+cd
+mkdir -p Archives
+cd ~/Archives
+mkdir -p downloaded
+
+cd ~/Downloads
+
+for FILE in *
+do
+    if [ -f "$FILE" ]; then
+        EXT="${FILE##*.}"
+        EXT="${EXT,,}"
+
+        case "$EXT" in
+            # Изображения
+            jpg|png|jpeg|heic|gif|webp|svg|bmp|tiff|tif|raw)
+                TARGET="$HOME/Pictures/downloaded"
+                ;;
+
+            # Документы
+            pdf|doc|docx|odt|txt|rtf|xls|xlsx|ppt|pptx)
+                TARGET="$HOME/Documents/downloaded"
+                ;;
+
+            # Музыка
+            mp3|wav|flac|ogg|aac|m4a)
+                TARGET="$HOME/Music/downloaded"
+                ;;
+
+            # Видео
+            mp4|mkv|avi|mov|wmv|webm)
+                TARGET="$HOME/Videos/downloaded"
+                ;;
+
+            # Архивы
+            zip|xz|tar|7z|tar|gz)
+                TARGET="$HOME/Archives/downloaded"
+                ;;
+
+            #установочные файлы с деб пакетами
+              deb)
+                TARGET="$HOME/deb_install"
+                ;;
+
+            *)
+                continue
+                ;;
+        esac
+
+        if [ -e "$TARGET/$FILE" ]; then
+            echo "[SKIP] Файл уже существует: $FILE"
+            continue
+        fi
+
+        mv -v "$FILE" "$TARGET/"
+    fi
+done
